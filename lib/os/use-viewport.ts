@@ -1,26 +1,24 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
-const MOBILE_MAX = 767
+export const DESKTOP_MIN = 768
 
 export type Viewport = {
   isMobile: boolean
   width: number
 }
 
-function read(): Viewport {
-  if (typeof window === 'undefined') return { isMobile: false, width: 1280 }
-  return { isMobile: window.innerWidth <= MOBILE_MAX, width: window.innerWidth }
+function subscribe(onResize: () => void) {
+  window.addEventListener('resize', onResize, { passive: true })
+  return () => window.removeEventListener('resize', onResize)
 }
 
 export function useViewport(): Viewport {
-  const [vp, setVp] = useState<Viewport>(read)
-  useEffect(() => {
-    function onResize() {
-      setVp(read())
-    }
-    window.addEventListener('resize', onResize, { passive: true })
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-  return vp
+  // Hydrate the same shell the server rendered before switching to the real viewport.
+  const width = useSyncExternalStore(
+    subscribe,
+    () => window.innerWidth,
+    () => 1280,
+  )
+  return { isMobile: width < DESKTOP_MIN, width }
 }

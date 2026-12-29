@@ -6,6 +6,7 @@
  */
 export const SITE_URL = 'https://nate.cx'
 export const SITE_NAME = 'NateOS'
+export const HOME_TITLE = "NateOS — Nate O'Farrell"
 
 export const BASE_OG = {
   type: 'website' as const,
