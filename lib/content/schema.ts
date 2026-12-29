@@ -39,6 +39,7 @@ export const Project = z.object({
   repo: z.url().optional(),
   url: z.url().optional(),
   hero: z.string().optional(),
+  heroSize: z.tuple([z.int().positive(), z.int().positive()]).optional(),
   /** YouTube video ID — when present the projects app renders an embed at the top of the section. */
   youtube: z.string().optional(),
   order: z.number().default(0),

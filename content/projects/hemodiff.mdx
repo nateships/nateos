@@ -1,0 +1,24 @@
+---
+title: hemodiff
+slug: hemodiff
+summary: A desktop app and command-line tool for comparing files, folders, and Git changes on macOS and Linux. Written in Blood.
+tech:
+  - Blood
+  - Git
+  - macOS
+  - Linux
+repo: https://github.com/nateships/hemodiff
+url: https://hemodiff.nateships.dev
+hero: /hemodiff.webp
+heroSize: [2560, 1640]
+order: 4
+---
+
+Run `hemodiff old/ new/` to print a diff in the terminal. Add `--open` to browse the
+same changes side by side in a desktop window.
+
+- Follow edits across two files with colored bands that connect matching changes.
+- Compare JSON, YAML, and TOML by structure, inspect SQLite tables, or look inside two archives.
+- Review staged changes with `hemodiff --open --git --staged` and resolve conflicts with a three-way merge.
+
+The CLI returns the same exit codes as `diff`, so scripts can tell a change from an error.

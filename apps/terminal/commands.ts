@@ -1,3 +1,4 @@
+import { projectsData } from '@/app/projects/data'
 import { triggerKernelPanic } from '@/components/os/KernelPanic'
 import { registry } from '@/lib/os/registry'
 
@@ -79,7 +80,7 @@ const HIDDEN: Record<string, (args: string[]) => string> = {
 
 const VFS: Record<string, string[] | string> = {
   '/': ['resume.mdx', 'projects/', 'links.mdx'],
-  '/projects/': ['rolle.mdx', 'idea.mdx', 'sleepbar.mdx', 'reinvent-2022.mdx', '_index.mdx'],
+  '/projects/': [...projectsData.map((p) => `${p.slug}.mdx`), '_index.mdx'],
 }
 
 export async function runCommand(raw: string, ctx: CommandContext): Promise<string> {

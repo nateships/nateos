@@ -6,6 +6,11 @@ afterEach(() => {
   process.env.NEXT_PUBLIC_JOBSEARCH = original
 })
 
+it('opens hemodiff from the Projects folder', () => {
+  const file = listDir('/Projects').find((e) => e.name === 'hemodiff.md')
+  expect(file?.open).toBe('/projects/hemodiff')
+})
+
 describe('listDir resume gating', () => {
   it('includes resume PDF/DOCX in root when job-searching', () => {
     process.env.NEXT_PUBLIC_JOBSEARCH = 'on'
