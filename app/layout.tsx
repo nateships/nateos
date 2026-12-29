@@ -3,20 +3,27 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { DesktopShell } from '@/components/os/DesktopShell'
-import { BASE_OG, BASE_TWITTER, SITE_NAME, SITE_URL } from '@/lib/seo'
+import { BASE_OG, BASE_TWITTER, HOME_TITLE, SITE_NAME, SITE_URL } from '@/lib/seo'
 
-const TITLE = "NateOS — Nate O'Farrell"
 const DESCRIPTION =
-  "Nate O'Farrell — Staff Engineer at Tiger Data building TimescaleDB Enterprise. Hands-on builder behind Rolle, IDEA HPC, Sleepbar, AWS re:Invent talks, and this macOS-style portfolio."
+  "Nate O'Farrell builds TimescaleDB Enterprise at Tiger Data. Explore Rolle, IDEA HPC, SleepBar, and his AWS re:Invent talk in a macOS-style portfolio."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: TITLE,
+    default: HOME_TITLE,
     template: '%s · NateOS',
   },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
+    ],
+    apple: { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+  },
   authors: [{ name: "Nate O'Farrell", url: SITE_URL }],
   creator: "Nate O'Farrell",
   publisher: "Nate O'Farrell",
@@ -40,8 +47,8 @@ export const metadata: Metadata = {
     'Next.js',
   ],
   alternates: { canonical: '/' },
-  openGraph: { ...BASE_OG, title: TITLE, description: DESCRIPTION },
-  twitter: { ...BASE_TWITTER, title: TITLE, description: DESCRIPTION },
+  openGraph: { ...BASE_OG, title: HOME_TITLE, description: DESCRIPTION },
+  twitter: { ...BASE_TWITTER, title: HOME_TITLE, description: DESCRIPTION },
   robots: {
     index: true,
     follow: true,
