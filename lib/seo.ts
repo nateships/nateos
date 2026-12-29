@@ -16,4 +16,5 @@ export const BASE_OG = {
 
 export const BASE_TWITTER = {
   card: 'summary_large_image' as const,
+  site: '@nateships_',
 }
