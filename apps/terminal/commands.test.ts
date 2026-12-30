@@ -19,6 +19,11 @@ describe('terminal commands', () => {
     expect(out).toMatch(/terminal/)
   })
 
+  it('lists the hemodiff project source in the terminal', async () => {
+    const out = await runCommand('ls /projects', ctx)
+    expect(out).toContain('hemodiff.mdx')
+  })
+
   it('open <app> calls openApp', async () => {
     await runCommand('open resume', ctx)
     expect(ctx.openApp).toHaveBeenCalledWith('resume', undefined)

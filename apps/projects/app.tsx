@@ -1,6 +1,6 @@
 'use client'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { type ProjectWithBody, projectsData } from '@/app/projects/data'
 import type { AppContext } from '@/lib/os/types'
 import { renderBody } from './markdown'
@@ -20,17 +20,23 @@ function ProjectMedia({ p }: { p: ProjectWithBody }) {
     )
   }
   if (p.hero) {
+    const [width, height] = p.heroSize ?? [1600, 900]
     return (
-      <div className="relative aspect-video w-full rounded-lg overflow-hidden border border-white/10 bg-zinc-900">
-        <Image src={p.hero} alt={p.title} fill sizes="800px" style={{ objectFit: 'cover' }} />
-      </div>
+      <a
+        href={p.hero}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Open full-size screenshot of ${p.title}`}
+        className="block w-full rounded-lg overflow-hidden border border-white/10 bg-zinc-900 cursor-zoom-in"
+      >
+        <Image src={p.hero} alt={p.title} width={width} height={height} className="w-full h-auto" />
+      </a>
     )
   }
   return null
 }
 
-// Short labels for the mobile switcher so all entries fit in one row without
-// horizontal scroll. Falls back to the full title for unknown slugs.
+// Short labels for the mobile switcher. Other projects use their full title.
 const SHORT_LABELS: Record<string, string> = {
   nateos: 'NateOS',
   idea: 'IDEA',
@@ -48,6 +54,10 @@ function SectionHeader({ children }: { children: React.ReactNode }) {
 export function ProjectsApp(ctx: AppContext) {
   const initialSlug = (ctx.params?.slug as string | undefined) ?? projectsData[0]?.slug ?? ''
   const [activeSlug, setActiveSlug] = useState<string>(initialSlug)
+  // Finder can open another project while this window is already visible.
+  useEffect(() => {
+    if (typeof ctx.params?.slug === 'string') setActiveSlug(ctx.params.slug)
+  }, [ctx.params])
   const active = projectsData.find((p) => p.slug === activeSlug) ?? projectsData[0]
 
   if (!active) {
@@ -72,6 +82,7 @@ export function ProjectsApp(ctx: AppContext) {
               <button
                 key={p.slug}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveSlug(p.slug)}
                 className={`w-full text-left px-3 py-2 rounded-md transition-colors ${
                   isActive ? 'bg-blue-500 text-white' : 'hover:bg-white/[0.06] text-white/85'
@@ -92,10 +103,10 @@ export function ProjectsApp(ctx: AppContext) {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Mobile-only switcher — segmented control. All projects share the row width. */}
+        {/* Keep all six labels readable on narrow phones. */}
         <nav
           aria-label="Projects"
-          className="sm:hidden flex gap-1 px-3 py-2.5 border-b border-white/10 shrink-0"
+          className="sm:hidden grid grid-cols-3 min-[460px]:grid-cols-6 gap-1 px-3 py-2.5 border-b border-white/10 shrink-0"
         >
           {projectsData.map((p) => {
             const isActive = p.slug === active.slug
@@ -105,7 +116,8 @@ export function ProjectsApp(ctx: AppContext) {
                 key={p.slug}
                 type="button"
                 onClick={() => setActiveSlug(p.slug)}
-                className={`flex-1 min-w-0 px-1 py-1 rounded-md text-[12px] font-medium truncate transition-colors ${
+                aria-pressed={isActive}
+                className={`min-w-0 px-1 py-1 rounded-md text-[12px] font-medium truncate transition-colors ${
                   isActive ? 'bg-blue-500 text-white' : 'text-white/75 hover:bg-white/10'
                 }`}
               >

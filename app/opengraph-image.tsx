@@ -98,7 +98,9 @@ export default async function OG() {
           <span style={{ opacity: 0.4 }}>·</span>
           <span>IDEA HPC</span>
           <span style={{ opacity: 0.4 }}>·</span>
-          <span>Sleepbar</span>
+          <span>SleepBar</span>
+          <span style={{ opacity: 0.4 }}>·</span>
+          <span>hemodiff</span>
           <span style={{ opacity: 0.4 }}>·</span>
           <span>AWS re:Invent 2022</span>
           <span style={{ opacity: 0.4 }}>·</span>

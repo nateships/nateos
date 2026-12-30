@@ -6,7 +6,7 @@ import { DesktopShell } from '@/components/os/DesktopShell'
 import { BASE_OG, BASE_TWITTER, HOME_TITLE, SITE_NAME, SITE_URL } from '@/lib/seo'
 
 const DESCRIPTION =
-  "Nate O'Farrell builds TimescaleDB Enterprise at Tiger Data. Explore Rolle, IDEA HPC, SleepBar, and his AWS re:Invent talk in a macOS-style portfolio."
+  "Nate O'Farrell builds TimescaleDB Enterprise at Tiger Data. Explore Rolle, IDEA HPC, SleepBar, hemodiff, and his AWS re:Invent talk in a macOS-style portfolio."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

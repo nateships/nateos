@@ -1,6 +1,7 @@
 'use client'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { paramsFromPath } from '@/lib/os/deeplink'
 import { byId } from '@/lib/os/registry'
 import { MobileDesktopHint } from './MobileDesktopHint'
 import { MobileTabBar, type Tab, type TabId } from './MobileTabBar'
@@ -24,6 +25,7 @@ function tabFromPath(pathname: string): TabId | null {
 
 export function MobileShell() {
   const pathname = usePathname()
+  const params = useMemo(() => paramsFromPath(pathname), [pathname])
   const [active, setActive] = useState<TabId>(() => tabFromPath(pathname) ?? 'resume')
 
   useEffect(() => {
@@ -49,7 +51,12 @@ export function MobileShell() {
         <span className="text-[13px] font-semibold tracking-tight">{TAB_LABELS[active]}</span>
       </header>
       <main className="flex-1 overflow-hidden pb-[6.25rem]">
-        {ActiveComponent ? <ActiveComponent windowId={`mobile-${active}`} /> : null}
+        {ActiveComponent ? (
+          <ActiveComponent
+            windowId={`mobile-${active}`}
+            params={active === tabFromPath(pathname) ? params : undefined}
+          />
+        ) : null}
       </main>
       <MobileDesktopHint />
       <MobileTabBar tabs={tabs} active={active} onSelect={setActive} />

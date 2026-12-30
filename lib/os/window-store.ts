@@ -80,7 +80,7 @@ type State = {
 type Actions = {
   openApp(appId: string, params?: AppParams): string
   closeWindow(windowId: string): void
-  focusWindow(windowId: string): void
+  focusWindow(windowId: string, params?: AppParams): void
   moveWindow(windowId: string, pos: { x: number; y: number }): void
   resizeWindow(windowId: string, size: { w: number; h: number }): void
   setWindowState(windowId: string, state: WindowState['state']): void
@@ -99,7 +99,8 @@ export const useWindowStore = create<State & Actions>((set, get) => ({
     if (!supportsMulti) {
       const existing = get().windows.find((w) => w.appId === appId)
       if (existing) {
-        get().focusWindow(existing.id)
+        if (existing.state === 'min') get().setWindowState(existing.id, 'normal')
+        get().focusWindow(existing.id, params)
         return existing.id
       }
     }
@@ -137,11 +138,13 @@ export const useWindowStore = create<State & Actions>((set, get) => ({
     }))
   },
 
-  focusWindow(windowId) {
+  focusWindow(windowId, params) {
     set((s) => {
       const z = s.zCounter + 1
       return {
-        windows: s.windows.map((w) => (w.id === windowId ? { ...w, z } : w)),
+        windows: s.windows.map((w) =>
+          w.id === windowId ? { ...w, z, params: params ?? w.params } : w,
+        ),
         zCounter: z,
         focusedId: windowId,
       }

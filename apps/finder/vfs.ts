@@ -1,3 +1,4 @@
+import { projectsData } from '@/app/projects/data'
 import { isJobSearchActive } from '@/lib/job-search'
 
 export type VfsEntry = {
@@ -8,6 +9,8 @@ export type VfsEntry = {
   open?: string
   size?: number
 }
+
+const projectNames: Record<string, string> = { idea: 'IDEA', 'reinvent-2022': 're:Invent 2022' }
 
 export const VFS: Record<string, VfsEntry[]> = {
   '/': [
@@ -28,22 +31,10 @@ export const VFS: Record<string, VfsEntry[]> = {
     { name: 'Links.txt', kind: 'file', path: '/Links.txt', open: '/safari' },
     { name: 'Calendar', kind: 'folder', path: '/Calendar' },
   ],
-  '/Projects': [
-    { name: 'Rolle.md', kind: 'file', path: '/Projects/Rolle.md', open: '/projects/rolle' },
-    { name: 'IDEA.md', kind: 'file', path: '/Projects/IDEA.md', open: '/projects/idea' },
-    {
-      name: 'Sleepbar.md',
-      kind: 'file',
-      path: '/Projects/Sleepbar.md',
-      open: '/projects/sleepbar',
-    },
-    {
-      name: 're:Invent 2022.md',
-      kind: 'file',
-      path: '/Projects/re:Invent 2022.md',
-      open: '/projects/reinvent-2022',
-    },
-  ],
+  '/Projects': projectsData.map(({ slug, title }) => {
+    const name = `${projectNames[slug] ?? title}.md`
+    return { name, kind: 'file', path: `/Projects/${name}`, open: `/projects/${slug}` }
+  }),
   '/Documents': [
     { name: 'Resume.md', kind: 'file', path: '/Documents/Resume.md', open: '/resume' },
   ],
